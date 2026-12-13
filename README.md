@@ -1,6 +1,6 @@
 # DS2 · Blockchain et Bitcoin : exécution du code
 
-Cyrine LABASSI · Groupe 2 · 3 BI · IHEC Carthage · Sécurité des systèmes d'information · 2026-2027
+Mariem Barhoumi · Groupe 1 · 3 BI · IHEC Carthage · Sécurité des systèmes d'information · 2026-2027
 
 Ce dépôt contient le code du DS2 (partie Blockchain du livre interactif) et les sorties de son exécution.
 Le code reprend les extraits du cours de Pascal Pares (2016). Ils sont regroupés dans `src/lib.js` (annexe A du rapport), puis appelés par quatre scripts.
