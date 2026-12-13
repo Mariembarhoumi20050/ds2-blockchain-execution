@@ -15,8 +15,8 @@ empreinte : 003a669f5c15dd75046bae1661f6a7326bbb80ec217080bff5c97286dc03d7c6
 
 === 5. Cout de la preuve de travail : un zero hexadecimal de plus a chaque ligne ===
 zeros | nonce   | essais  | temps (ms) | essais attendus (16^n)
-1     | 14      | 15      | 1          | 16
+1     | 14      | 15      | 0          | 16
 2     | 14      | 15      | 1          | 256
-3     | 7946    | 7947    | 50         | 4096
-4     | 64680   | 64681   | 256        | 65536
-5     | 584051  | 584052  | 2205       | 1048576
+3     | 7946    | 7947    | 63         | 4096
+4     | 64680   | 64681   | 378        | 65536
+5     | 584051  | 584052  | 3051       | 1048576

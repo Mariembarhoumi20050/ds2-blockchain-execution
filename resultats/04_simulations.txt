@@ -8,9 +8,9 @@ N  | theorie 2^N | moyenne | mediane | maximum | tirages
 18 | 262144      | 304223  | 177540  | 922725  | 16
 
 === B. Vitesse de cette machine (un seul coeur) ===
-330556 double-SHA-256 par seconde
-difficulte 1      : ~4.30e+9 essais -> ~217 min
-bloc 125552 (difficulte 244112) : ~1.05e+15 essais -> ~101 ans
+209667 double-SHA-256 par seconde
+difficulte 1      : ~4.30e+9 essais -> ~341 min
+bloc 125552 (difficulte 244112) : ~1.05e+15 essais -> ~158 ans
 
 === C. Ajustement de la difficulte (simulation, 2016 blocs par periode, objectif 10 min) ===
 periode | puissance | difficulte | bloc moyen (min) | duree (jours)
