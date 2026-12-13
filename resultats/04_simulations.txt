@@ -1,0 +1,49 @@
+=== A. Essais necessaires pour obtenir N bits a zero (double SHA-256) ===
+N  | theorie 2^N | moyenne | mediane | maximum | tirages
+4  | 16          | 16      | 12      | 96      | 200
+8  | 256         | 263     | 183     | 1279    | 200
+12 | 4096        | 4118    | 2872    | 32874   | 100
+14 | 16384       | 19838   | 15891   | 157686  | 60
+16 | 65536       | 58104   | 52167   | 210743  | 40
+18 | 262144      | 304223  | 177540  | 922725  | 16
+
+=== B. Vitesse de cette machine (un seul coeur) ===
+330556 double-SHA-256 par seconde
+difficulte 1      : ~4.30e+9 essais -> ~217 min
+bloc 125552 (difficulte 244112) : ~1.05e+15 essais -> ~101 ans
+
+=== C. Ajustement de la difficulte (simulation, 2016 blocs par periode, objectif 10 min) ===
+periode | puissance | difficulte | bloc moyen (min) | duree (jours)
+1       | x1        | 1.000      | 9.84             | 13.8
+2       | x1        | 1.017      | 10.34            | 14.5
+3       | x1        | 0.983      | 9.66             | 13.5
+4       | x2        | 1.018      | 5.30             | 7.4
+5       | x2        | 1.920      | 9.63             | 13.5
+6       | x2        | 1.995      | 10.47            | 14.7
+7       | x2        | 1.906      | 9.79             | 13.7
+8       | x2        | 1.946      | 9.36             | 13.1
+9       | x1        | 2.079      | 20.76            | 29.1
+10      | x1        | 1.002      | 10.07            | 14.1
+11      | x1        | 0.995      | 9.86             | 13.8
+12      | x1.5      | 1.008      | 6.84             | 9.6
+13      | x1.5      | 1.475      | 9.82             | 13.8
+
+=== D. Double depense : probabilite de succes de l'attaquant (formule de Nakamoto, loi de Poisson) ===
+q    | z=0     z=1     z=2     z=3     z=5     z=6     z=10   
+0.10 | 1.0000  0.2046  0.0510  0.0132  0.0009  0.0002  0.0000 
+0.30 | 1.0000  0.6277  0.4457  0.3246  0.1774  0.1321  0.0417 
+0.45 | 1.0000  0.9198  0.8777  0.8444  0.7898  0.7661  0.6854 
+
+Verification par simulation (200 000 courses) :
+q=0.10 z=3 | formule 0.01317 | simulation 0.01655
+q=0.10 z=6 | formule 0.00024 | simulation 0.00057
+q=0.30 z=6 | formule 0.13211 | simulation 0.15575
+q=0.45 z=6 | formule 0.76611 | simulation 0.73227
+
+Nombre de confirmations z pour que P < 0,1 % :
+  q=0.10 -> z=5
+  q=0.20 -> z=11
+  q=0.30 -> z=24
+  q=0.40 -> z=89
+  q=0.45 -> z=340
+  q>=0.50 -> 100 % (l'attaquant finit toujours par rattraper)

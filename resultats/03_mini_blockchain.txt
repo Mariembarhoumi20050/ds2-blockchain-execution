@@ -1,0 +1,29 @@
+=== 1. Minage d'une chaine de 6 blocs (bits = 0x1f00ffff, cible ~ 2^256 / 65537) ===
+bloc | nonce   | essais  | temps (ms) | empreinte
+0    | 18420   | 18421   | 185        | 00008ef747b28761808d7699...
+1    | 53196   | 53197   | 512        | 00005537ad4976d3f141f7ff...
+2    | 132779  | 132780  | 1213       | 00004c9ff804e3defea52c98...
+3    | 135689  | 135690  | 1289       | 0000d0d1e01f02c0a7657460...
+4    | 32807   | 32808   | 344        | 00006a083fea37be5821a6cd...
+5    | 47961   | 47962   | 440        | 0000aa4cea985790678afb49...
+essais moyens par bloc : 70143 (attendu : 2^256 / (cible + 1) = 65537)
+validation de la chaine : {"ok":true}
+
+=== 2. Attaque 1 : modifier une transaction du bloc 2 ("Bob -> Carole 4" devient 400) ===
+validation : {"ok":false,"index":2,"raison":"contenu (racine de Merkle) incoherent"}
+
+=== 3. Attaque 2 : modifier le bloc 2 et refaire sa preuve de travail ===
+bloc 2 re-mine : nonce 74614, 74615 essais, 712 ms
+validation : {"ok":false,"index":3,"raison":"previousBlockHash ne pointe plus sur le bloc precedent"}
+
+=== 4. Attaque 3 : modifier le bloc 2 et re-miner tous les blocs suivants ===
+blocs 2 a 5 re-mines : 321569 essais, 3105 ms
+validation : {"ok":true}
+
+=== 5. Fourche : deux mineurs trouvent un bloc 6 en meme temps ===
+candidat A : 0000c3f50d9eacc67b3d80be ... (nonce 28959)
+candidat B : 0000565ee0d684f633548da9 ... (nonce 43694)
+longueur A = 7  longueur B = 7 -> egalite : chaque noeud garde le premier recu
+MineurA trouve le bloc 7 : longueur A = 8 > longueur B = 7
+-> regle de la plus longue chaine : B est abandonnee (bloc orphelin), la transaction "Eve -> Gina 2" est annulee.
+validation chaine A : {"ok":true}

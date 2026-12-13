@@ -1,0 +1,25 @@
+=== 1. Decodage du champ bits ===
+exemple du cours 0x04012345 -> version du cours : 0x1234500 | version BigInt : 0x1234500
+cible maximale 0x1d00ffff -> version du cours : -10000 (faux : << travaille sur 32 bits, 208 mod 32 = 16)
+cible maximale 0x1d00ffff -> version BigInt   : 0x00000000ffff0000000000000000000000000000000000000000000000000000
+
+=== 2. Difficulte = cible max / cible ===
+difficulte(0x1d00ffff) = 1
+difficulte(0x1b0404cb) = 16307.420938
+bloc 125552 : bits = 440711666 = 0x1a44b9f2 -> difficulte = 244112.487774
+
+=== 3. Bloc 125552 (mai 2011) ===
+en-tete serialise : 80 octets
+SHA256(SHA256(en-tete)) = 00000000000000001e8d6829a8a21adc5d38d0a473b144b6765798e61f98bd1d
+identique a la valeur publiee : true
+hash <= cible : true | zeros hexadecimaux en tete : 16
+
+=== 4. Bloc genesis (3 janvier 2009) ===
+en-tete serialise : 80 octets
+SHA256(SHA256(en-tete)) = 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+identique a la valeur publiee : true
+hash <= cible : true | zeros hexadecimaux en tete : 10
+
+=== 5. Contre-test : nonce du genesis + 1 ===
+nonce 2083236894 -> empreinte 9b227a4a5daa0cbae6874144bc5d7797d0513e320aceadeb3b06304971a41b1c
+hash <= cible : false -> preuve de travail invalide
