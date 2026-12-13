@@ -43,6 +43,6 @@ Les dates des blocs et les graines des générateurs aléatoires sont fixes : de
 - Les scripts 01 à 04 ont été reconstruits à partir de `lib.js` (annexe A), du code du cours et de la méthode décrite dans le rapport. Les valeurs déterministes (hash, nonces du cours, difficultés, blocs réels) sont identiques au rapport. Les nonces de la mini-chaîne et les statistiques aléatoires viennent de cette nouvelle exécution.
 - Correction : pour un attaquant à 45 %, la formule de Nakamoto ne descend sous 0,1 % qu'à **z = 340** confirmations. À z = 148, le risque vaut encore environ 4 %.
 - Mini-chaîne : la racine de Merkle est simplifiée (double SHA-256 de la concaténation des transactions) et `bits = 0x1f00ffff` (environ 2^16 essais par bloc).
-- Exécution réalisée le 13 décembre 2026 avec Node.js v22.23.5.
+- Exécution réalisée le 13 décembre 2026 sous Windows, dans VS Code (menu Terminal > Run Task, une tâche `node xx.js` par script). Les fichiers `resultats/` sont les sorties de cette exécution ; les temps et la vitesse (209 667 double-SHA-256 par seconde) sont ceux de cet ordinateur.
 
-Support interactif : https://cyrineeeee.github.io/cahier-du-cafe/
+Support du cours : https://leansolve.github.io/Cours/securite-si/
